@@ -50,6 +50,9 @@ Item {
             target.remove(target.selectionStart, target.selectionEnd)
         }
         target.insert(position, value)
+        // Qt 5 leaves the cursor in place after programmatic masked input.
+        if (identifierMode && target.inputMask)
+            target.cursorPosition = Math.min(target.length, position + value.length)
         edited()
     }
     function erase() {
@@ -187,7 +190,25 @@ Item {
             {"label": "↵", "action": "submit"}
         ]
     ]
-    readonly property var displayedRows: numericMode
+    // Editors using an uppercase identifier mask need digits alongside letters.
+    readonly property bool identifierMode: target && target.inputMethodHints !== undefined
+        && (target.inputMethodHints & Qt.ImhUppercaseOnly) !== 0
+        && (target.inputMethodHints & Qt.ImhLatinOnly) !== 0
+
+    function characterKeys(characters) {
+        return characters.split("").map(function(c) { return { label: c, value: c } })
+    }
+
+    readonly property var identifierRows: [
+        characterKeys("1234567890"),
+        characterKeys("QWERTYUIOP"),
+        characterKeys("ASDFGHJKL"),
+        characterKeys("ZXCVBNM").concat([
+            { label: "⌫", action: "delete", weight: 1.25 },
+            { label: "↵", action: "submit", weight: 1.6 }
+        ])
+    ]
+    readonly property var displayedRows: identifierMode ? identifierRows : numericMode
                                          ? numberRows
                                          : (symbols ? (alternateSymbols ? alternateSymbolRows : symbolRows) : letterRows)
     readonly property int rowCount: displayedRows.length
@@ -394,7 +415,7 @@ Item {
                 }
             }
             var selected = session.resolveTouch(mouse.x, mouse.y, geometry,
-                                                root.touchAssistance, root.touchLanguage)
+                                                root.touchAssistance && !root.identifierMode, root.touchLanguage)
             pressedKey = selected >= 0 ? items[selected] : null
             if (pressedKey) pressedKey.beginTouch()
         }

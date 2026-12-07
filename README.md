@@ -59,6 +59,9 @@ For a custom editor, leave `target` unset and handle `textEntered(text)` and
 `backspaceRequested()`. `reset(numeric)` resets the layout; `handleAction(action)`
 accepts `left`, `right`, `up`, `down`, and `select` for physical navigation.
 Set `touchAssistance: false` to use literal key hitboxes.
+For an uppercase identifier field, set both `Qt.ImhUppercaseOnly` and
+`Qt.ImhLatinOnly` on the target. The keyboard shows A–Z and 0–9 together
+and uses literal key hitboxes for identifiers.
 
 ## License
 

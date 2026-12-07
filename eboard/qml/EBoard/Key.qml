@@ -61,8 +61,8 @@ Item {
         font.family: key.monochrome && key.iconKey ? "DejaVu Sans" : key.fontFamily
         font.pixelSize: key.monochrome && key.iconKey ? key.iconSize : key.textSize
         font.weight: key.fontWeight
-        renderType: key.monochrome ? Text.NativeRendering : Text.QtRendering
-        antialiasing: !key.monochrome
+        renderType: Text.QtRendering
+        antialiasing: true
         horizontalAlignment: Text.AlignHCenter
         elide: Text.ElideRight
     }
