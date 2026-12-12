@@ -53,13 +53,13 @@ Item {
         antialiasing: !key.monochrome
     }
     Text {
-        visible: key.monochrome || !key.iconKey
+        visible: !key.iconKey
         anchors.centerIn: parent
         width: parent.width - 6
-        text: key.monochrome && key.iconKey ? (key.action === "shift" ? "⇧" : "⌫") : key.label
+        text: key.label
         color: key.inverted ? key.paper : key.ink
-        font.family: key.monochrome && key.iconKey ? "DejaVu Sans" : key.fontFamily
-        font.pixelSize: key.monochrome && key.iconKey ? key.iconSize : key.textSize
+        font.family: key.fontFamily
+        font.pixelSize: key.textSize
         font.weight: key.fontWeight
         renderType: Text.QtRendering
         antialiasing: true
@@ -67,7 +67,7 @@ Item {
         elide: Text.ElideRight
     }
     Shape {
-        visible: !key.monochrome && key.iconKey
+        visible: key.iconKey
         anchors.centerIn: parent
         width: 24; height: 24; scale: key.iconSize / 24
         ShapePath {
