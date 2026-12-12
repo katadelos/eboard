@@ -1,0 +1,3 @@
+include eboard.pro eboard.qrc
+recursive-include src *.cpp *.h
+recursive-include eboard/qml *.qml qmldir

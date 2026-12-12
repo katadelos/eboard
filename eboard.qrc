@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/eboard">
+        <file alias="EBoard/qmldir">eboard/qml/EBoard/qmldir</file>
+        <file alias="EBoard/Keyboard.qml">eboard/qml/EBoard/Keyboard.qml</file>
+        <file alias="EBoard/Key.qml">eboard/qml/EBoard/Key.qml</file>
+    </qresource>
+</RCC>
